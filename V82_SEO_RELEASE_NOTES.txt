@@ -1,7 +1,7 @@
-INRISHI PARTNER V81 — SEARCH / AI DISCOVERY RELEASE
+INRISHI PARTNER V82 — SEARCH / AI DISCOVERY RELEASE
 
-Frontend: 81.0.0
-Backend contract: 64.0.0
+Frontend: 82.0.0
+Backend contract: 65.0.0
 Partner GTM: GTM-NH8FPTZF
 
 - Public Partner homepage remains indexable and tied clearly to INRISHI PRIVATE LIMITED.

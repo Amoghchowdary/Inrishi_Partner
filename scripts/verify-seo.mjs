@@ -9,4 +9,4 @@ need(prep.includes("noindex,nofollow,noarchive"),"Authenticated partner routes l
 need(prep.includes("INRISHI PRIVATE LIMITED")&&prep.includes("seo-prerender"),"Partner crawlable entity content missing");
 need(llms.includes("commercial incentive details remain private")||llms.includes("Commercial incentive details remain private"),"Partner AI summary privacy boundary missing");
 need(home.includes("INRISHI")||home.includes("Inrishi"),"Partner public brand signal missing");
-if(errors.length){console.error(errors.map(x=>`ERROR: ${x}`).join("\n"));process.exit(1)}console.log("V81 Partner SEO/AEO gate passed.");
+if(errors.length){console.error(errors.map(x=>`ERROR: ${x}`).join("\n"));process.exit(1)}console.log("V82 Partner SEO/AEO gate passed.");

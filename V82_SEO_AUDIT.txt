@@ -1,4 +1,4 @@
-INRISHI PARTNER V81 SEO AUDIT
+INRISHI PARTNER V82 SEO AUDIT
 
 Status: PASS
 Date: 2026-11-19
@@ -7,4 +7,4 @@ Date: 2026-11-19
 - Private login/register/portal output marked noindex,nofollow,noarchive.
 - Sitemap contains only the public Partner home.
 - GTM-NH8FPTZF preserved.
-- Backend contract remains 64.0.0.
+- Backend contract remains 65.0.0.

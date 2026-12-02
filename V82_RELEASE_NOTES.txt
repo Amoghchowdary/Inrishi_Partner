@@ -1,0 +1,14 @@
+INRISHI PARTNER V82 — PORTAL PRODUCTION RECOVERY
+
+Frontend: 82.0.0
+Backend contract: 65.0.0
+
+Production changes
+- Partner snapshots are normalized before rendering.
+- Per-section error boundary prevents one malformed record from blanking the Partner Portal.
+- Cached Partner snapshot opens immediately while production data refreshes silently.
+- Navigation now includes explicit section context and stronger responsive portal finishing.
+- Customer/project progress reads tolerate incomplete historical records.
+- Backend snapshot timeout guard is explicit.
+- V81 strict routing, legal pages, private-route noindex and V80 search acquisition layer remain intact.
+- Partner GTM remains GTM-NH8FPTZF.
