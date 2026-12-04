@@ -1,6 +1,6 @@
-INRISHI PARTNER V82 — PORTAL PRODUCTION RECOVERY
+INRISHI PARTNER V83 — PORTAL PRODUCTION RECOVERY
 
-Frontend: 82.0.0
+Frontend: 83.0.0
 Backend contract: 65.0.0
 
 Production changes
@@ -12,3 +12,8 @@ Production changes
 - Backend snapshot timeout guard is explicit.
 - V81 strict routing, legal pages, private-route noindex and V80 search acquisition layer remain intact.
 - Partner GTM remains GTM-NH8FPTZF.
+
+V83 production compile hotfix
+- Corrects GitHub Actions TS4114 error-boundary override failures.
+- Main/Admin restores the ServicesAdmin implementation required by the Services tab.
+- Adds a dedicated TypeScript hotfix regression gate before production typecheck.
