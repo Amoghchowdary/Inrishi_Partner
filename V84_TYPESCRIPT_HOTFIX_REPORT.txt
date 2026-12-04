@@ -1,4 +1,4 @@
-INRISHI V83 TYPESCRIPT PRODUCTION HOTFIX
+INRISHI V84 TYPESCRIPT PRODUCTION HOTFIX
 
 Target: Partner
 Backend contract: 65.0.0 (unchanged)
@@ -8,14 +8,14 @@ GitHub Actions failure corrected:
 
 Fixes:
 - Added required override modifiers to PartnerSectionBoundary state, componentDidUpdate and render.
-- Added verify-v83-typescript-hotfix.mjs and wired it into preflight before typecheck.
+- Added verify-v84-typescript-hotfix.mjs and wired it into preflight before typecheck.
 
 Primary corrected source:
 - src/components/partner/partner-portal.tsx
 
 Verification completed in this environment:
-- V83 dedicated hotfix source gate: PASS
-- All V83 source-level production gates: PASS
+- V84 dedicated hotfix source gate: PASS
+- All V84 source-level production gates: PASS
 - TypeScript transpile/syntax sweep: PASS
 
 Final npm dependency-backed tsc/build remains enforced by GitHub Actions.

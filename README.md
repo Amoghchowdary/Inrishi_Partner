@@ -1,10 +1,10 @@
-# INRISHI Partner V83
+# INRISHI Partner V84
 
 Production frontend for https://partner.inrishi.in.
 
-V83 is the Partner reliability, navigation and onboarding release paired with Apps Script V65. It preserves the image-led public design, optimized media, private commercial positioning and GTM while fixing the operational complaints from the Partner journey.
+V84 is the Partner reliability, navigation and onboarding release paired with Apps Script V65. It preserves the image-led public design, optimized media, private commercial positioning and GTM while fixing the operational complaints from the Partner journey.
 
-## V83 fixes
+## V84 fixes
 - Partner Portal tolerates historical records with missing leads/incentives arrays.
 - Portal snapshot caching and silent refresh reduce repeated blocking loads.
 - Selected portal section persists in the URL hash.
@@ -16,4 +16,4 @@ V83 is the Partner reliability, navigation and onboarding release paired with Ap
 - Partner GTM remains GTM-NH8FPTZF.
 
 ## Production rule
-Deploy Apps Script V65 first. V83 GitHub Actions intentionally blocks if the live backend is not 65.0.0.
+Deploy Apps Script V65 first. V84 GitHub Actions intentionally blocks if the live backend is not 65.0.0.
