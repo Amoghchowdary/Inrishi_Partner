@@ -1,0 +1,7 @@
+INRISHI PARTNER V88 — COORDINATED PRODUCTION RELEASE
+
+Frontend identity updated to 88.0.0 to stay aligned with Main V88.
+Partner public/portal workflows remain functionally unchanged from the approved V87 baseline.
+Backend contract remains 65.0.0.
+Partner GTM remains GTM-NH8FPTZF.
+Strict route topology, private commercial information, authentication, portal, chat and legal pages remain preserved.
