@@ -1,17 +1,12 @@
-INRISHI PARTNER V88 — PRODUCTION DEPLOYMENT
+INRISHI PARTNER V89 DEPLOYMENT
 
-Source folder:
-C:\Users\MYPC\Desktop\InRishi\INRISHI_PARTNER_V88
+1. Copy this folder into the local clone of Inrishi_Partner.
+2. npm install
+3. npm run preflight
+4. git add .
+5. git commit -m "V89: bring Art of Storytelling to Partner Network"
+6. git push origin main
 
-Persistent Git clone:
-C:\Users\MYPC\Desktop\InRishi\Partner_Delpoyment\Inrishi_Partner
-
-Deployment model:
-1. Verify free disk space and critical source files.
-2. git fetch origin + git reset --hard origin/main in the persistent clone.
-3. Robocopy the V88 source into the persistent clone, excluding .git/node_modules/dist/.vite/.env files.
-4. Verify frontend 88.0.0 and backend contract 65.0.0.
-5. git add -A, verify staged tree, commit, push main.
-6. Fetch origin again and confirm origin/main matches local HEAD.
-
-No PS1 deployment wrapper is included.
+GitHub Pages workflow deploys partner.inrishi.in.
+Partner GTM: GTM-NH8FPTZF
+Backend: Apps Script V65

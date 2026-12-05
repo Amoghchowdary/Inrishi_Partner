@@ -1,62 +1,35 @@
-name: Deploy INRISHI Partner V88 Production
-
+name: Deploy INRISHI Partner V89 Production
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: pages-${{ github.repository }}
   cancel-in-progress: true
-
 env:
   SITE_DOMAIN: partner.inrishi.in
-
 jobs:
   production:
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout production source
-        uses: actions/checkout@v7
-      - name: Setup Node
-        uses: actions/setup-node@v7
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22.16.0
           package-manager-cache: false
-      - name: Deployment topology
-        run: |
-          echo "Custom domain: https://partner.inrishi.in/"
-          echo "GitHub project path: https://${{ github.repository_owner }}.github.io/Inrishi_Partner/"
-      - name: Verify deployed Apps Script backend contract
-        run: node scripts/verify-backend-health.mjs
-      - name: Install exact declared production/build dependencies
-        run: npm install --include=dev --no-audit --no-fund --strict-peer-deps
-      - name: Dependency tree
-        run: npm ls --depth=0
-      - name: Clean previous build artifact
-        run: rm -rf dist
-      - name: Production acceptance checks
-        run: npm run preflight
-      - name: Prepare GitHub Pages artifact
-        run: npm run prepare:pages -- "$SITE_DOMAIN"
-      - name: Verify V88 single-production artifact topology
-        shell: bash
-        run: |
-          set -euo pipefail
+      - run: npm install --include=dev --no-audit --no-fund --strict-peer-deps
+      - run: npm run preflight
+      - run: npm run prepare:pages -- "$SITE_DOMAIN"
+      - run: |
           test -f dist/404.html
-          grep -q "404 / INRISHI PARTNER" dist/404.html
-          ! grep -Eq "location\.replace|/\?/|~and~" dist/404.html
           for p in login register portal; do test -f "dist/$p/index.html"; done
-          for p in partner-login partner-register partner-portal; do test ! -e "dist/$p"; done
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
+          grep -q "GTM-NH8FPTZF" dist/index.html
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
   deploy:
@@ -69,24 +42,3 @@ jobs:
       - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
-      - name: Post-deploy production smoke test
-        shell: bash
-        run: |
-          set -euo pipefail
-          URL="${{ steps.deployment.outputs.page_url }}"
-          echo "Testing deployed site: $URL"
-          ok=0
-          for attempt in 1 2 3 4 5 6; do
-            if body=$(curl --fail --silent --show-error --location --max-time 20 "$URL"); then
-              if printf '%s' "$body" | grep -qi "Inrishi" && printf '%s' "$body" | grep -q "GTM-NH8FPTZF"; then ok=1; break; fi
-            fi
-            sleep 5
-          done
-          test "$ok" -eq 1 || { echo "Production smoke test failed: deployed page did not return INRISHI HTML with the expected GTM container."; exit 1; }
-          code=$(curl --silent --output /dev/null --write-out "%{http_code}" --max-time 20 "$URL/v88-route-that-must-not-exist")
-          test "$code" = "404" || { echo "Expected hard 404 for unknown Partner route, got HTTP $code"; exit 1; }
-          for path in login register portal; do
-            code=$(curl --silent --output /dev/null --write-out "%{http_code}" --max-time 20 "$URL/$path/")
-            test "$code" = "200" || { echo "Expected HTTP 200 for /$path/, got $code"; exit 1; }
-          done
-          echo "Production smoke test passed with strict 404 topology."

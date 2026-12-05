@@ -1,0 +1,19 @@
+{
+  "release": "89.0.0",
+  "site": "partner",
+  "origin": "https://partner.inrishi.in",
+  "source_continuity": "V88 Partner production contracts",
+  "backend_contract": "65.0.0",
+  "preserved": [
+    "partner registration",
+    "password login plus mandatory OTP",
+    "credential recovery OTP",
+    "partner portal snapshot",
+    "lead creation",
+    "payment recording",
+    "lead conversion",
+    "incentive visibility",
+    "encrypted partner-admin chat"
+  ],
+  "visual_change": "V89 storytelling-first public homepage and controlled responsive hero"
+}

@@ -1,19 +1,21 @@
-# INRISHI Partner V88
+# INRISHI Partner V89
 
-Production frontend for https://partner.inrishi.in.
+Production frontend for `https://partner.inrishi.in/`.
 
-V88 applies the same minimal navy, image-led visual language to the public Partner experience while preserving the authenticated Partner Portal.
+## V89 design direction
+The public Partner Network now shares INRISHI V89's storytelling-first identity. The homepage anchors on **“The Art of Storytelling.”**, removes extra hero labels/chips, uses the validated V89 hero visual, and preserves a composed full-screen desktop/tablet hero. Stacking begins only at the small mobile breakpoint.
 
-## Public design
-- Plain deep navy background with a minute technical pattern.
-- White typography and restrained cyan glow.
-- No public human imagery and no galaxy/cosmic runtime.
-- Product referral guidance uses locally bundled high-quality images, not icons.
-- Commercial percentages remain private inside the Partner Portal.
-- Controlled reveal motion with reduced-motion support.
+## Preserved Partner operations
+This package keeps the V88 Partner production contracts for registration, mandatory login OTP, recovery OTP, Partner Portal access, lead creation, payment recording, lead conversion, earnings visibility, and encrypted Partner ↔ Admin chat. Backend remains Apps Script V65.
 
-## Production preserved
-- Apps Script V65 / backend contract 65.0.0 / 74 actions.
-- Partner GTM: GTM-NH8FPTZF.
-- Partner auth, onboarding, legal documents, secure chat and incentive engine.
-- Strict route whitelist and terminal custom 404.
+## Production checks
+```bash
+npm install
+npm run verify:v89-story
+npm run verify:v89-portal
+npm run typecheck
+npm run build
+```
+
+## Deployment
+GitHub Pages workflow targets `partner.inrishi.in` and uses Partner GTM `GTM-NH8FPTZF`.
