@@ -4,4 +4,4 @@ for(const r of ["/","/login","/register","/portal"])if(!tree.includes(`'${r}'`))
 for(const r of ["/admin","/customer-login","/customer-portal","/partner-login","/partner-register","/partner-portal"])if(tree.includes(`'${r}'`))errors.push(`Retired/non-partner route exists: ${r}`);
 if(/location\.replace|\/\?\/|~and~|Finding your Partner page|Route recovery/i.test(four+html))errors.push("Legacy Partner SPA route-recovery mechanism still exists.");
 if(!four.includes("404 / INRISHI PARTNER")||!four.includes("Page not found.")||!four.includes("noindex,nofollow,noarchive"))errors.push("Terminal Partner 404 is incomplete.");
-if(errors.length){console.error(errors.map(e=>`ERROR: ${e}`).join("\n"));process.exit(1)}console.log("V85 Partner strict-route/terminal-404 gate passed.");
+if(errors.length){console.error(errors.map(e=>`ERROR: ${e}`).join("\n"));process.exit(1)}console.log("V86 Partner strict-route/terminal-404 gate passed.");

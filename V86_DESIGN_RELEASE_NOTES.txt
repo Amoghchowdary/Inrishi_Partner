@@ -1,4 +1,4 @@
-INRISHI PARTNER V85 — MINIMAL METAVERSE REDESIGN
+INRISHI PARTNER V86 — MINIMAL METAVERSE REDESIGN
 
 - Same deep navy/white/cyan visual language as Main.
 - Galaxy/cosmic runtime removed.
@@ -7,3 +7,5 @@ INRISHI PARTNER V85 — MINIMAL METAVERSE REDESIGN
 - Public commercial percentages remain hidden.
 - Partner Portal/auth/backend V65 workflows preserved.
 - Controlled motion with reduced-motion support.
+
+V86 cleanup: removed all retired galaxy/cosmic CSS selectors, variables, keyframes and legacy source definitions; strict source gate added.

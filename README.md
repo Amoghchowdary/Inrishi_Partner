@@ -1,8 +1,8 @@
-# INRISHI Partner V85
+# INRISHI Partner V86
 
 Production frontend for https://partner.inrishi.in.
 
-V85 applies the same minimal navy, image-led visual language to the public Partner experience while preserving the authenticated Partner Portal.
+V86 applies the same minimal navy, image-led visual language to the public Partner experience while preserving the authenticated Partner Portal.
 
 ## Public design
 - Plain deep navy background with a minute technical pattern.

@@ -1,6 +1,6 @@
-INRISHI PARTNER V85 — PORTAL PRODUCTION RECOVERY
+INRISHI PARTNER V86 — PORTAL PRODUCTION RECOVERY
 
-Frontend: 85.0.0
+Frontend: 86.0.0
 Backend contract: 65.0.0
 
 Production changes
@@ -13,12 +13,12 @@ Production changes
 - V81 strict routing, legal pages, private-route noindex and V80 search acquisition layer remain intact.
 - Partner GTM remains GTM-NH8FPTZF.
 
-V85 production compile hotfix
+V86 production compile hotfix
 - Corrects GitHub Actions TS4114 error-boundary override failures.
 - Main/Admin restores the ServicesAdmin implementation required by the Services tab.
 - Adds a dedicated TypeScript hotfix regression gate before production typecheck.
 
-V85 ARTIFACT HOTFIX
+V86 ARTIFACT HOTFIX
 - Replaced stale V83 artifact verifier expectation for legacy 404 route recovery.
 - Production artifact now verifies terminal hard-404 identity, noindex directives, and absence of SPA recovery logic.
 - Backend contract remains 65.0.0.
