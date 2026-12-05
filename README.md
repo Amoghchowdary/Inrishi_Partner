@@ -1,19 +1,19 @@
-# INRISHI Partner V84
+# INRISHI Partner V85
 
 Production frontend for https://partner.inrishi.in.
 
-V84 is the Partner reliability, navigation and onboarding release paired with Apps Script V65. It preserves the image-led public design, optimized media, private commercial positioning and GTM while fixing the operational complaints from the Partner journey.
+V85 applies the same minimal navy, image-led visual language to the public Partner experience while preserving the authenticated Partner Portal.
 
-## V84 fixes
-- Partner Portal tolerates historical records with missing leads/incentives arrays.
-- Portal snapshot caching and silent refresh reduce repeated blocking loads.
-- Selected portal section persists in the URL hash.
-- Desktop navigation is sticky; mobile navigation becomes a horizontal sticky scroller.
-- Partner conversion clearly reports when a Customer was created but credential email needs Admin retry.
-- Partner application acknowledgement delivery is reported to the applicant.
-- Privacy Policy, Terms of Use and Partner Terms are deployed directly on partner.inrishi.in.
-- Partner approval emails attach service brochure, Partner Terms, Privacy Policy and Terms of Use through Apps Script V65.
-- Partner GTM remains GTM-NH8FPTZF.
+## Public design
+- Plain deep navy background with a minute technical pattern.
+- White typography and restrained cyan glow.
+- No public human imagery and no galaxy/cosmic runtime.
+- Product referral guidance uses locally bundled high-quality images, not icons.
+- Commercial percentages remain private inside the Partner Portal.
+- Controlled reveal motion with reduced-motion support.
 
-## Production rule
-Deploy Apps Script V65 first. V84 GitHub Actions intentionally blocks if the live backend is not 65.0.0.
+## Production preserved
+- Apps Script V65 / backend contract 65.0.0 / 74 actions.
+- Partner GTM: GTM-NH8FPTZF.
+- Partner auth, onboarding, legal documents, secure chat and incentive engine.
+- Strict route whitelist and terminal custom 404.

@@ -1,0 +1,9 @@
+INRISHI PARTNER V85 — MINIMAL METAVERSE REDESIGN
+
+- Same deep navy/white/cyan visual language as Main.
+- Galaxy/cosmic runtime removed.
+- No human imagery on the public Partner site.
+- Product referral guidance uses generated product images, not icons.
+- Public commercial percentages remain hidden.
+- Partner Portal/auth/backend V65 workflows preserved.
+- Controlled motion with reduced-motion support.
