@@ -1,0 +1,10 @@
+INRISHI PARTNER V87 — PUBLIC BRAND FINISH
+
+Frontend: 87.0.0
+Backend contract: 65.0.0
+Partner GTM: GTM-NH8FPTZF
+
+- Matched the public Partner header/footer to the V87 INRISHI navy/cyan visual system.
+- Added a clear backlink to the Main INRISHI website.
+- Strengthened controlled glow, image framing and restrained motion.
+- Preserved Partner registration, login, portal, private commercial terms, secure chat, V65 integration and strict 404 handling.

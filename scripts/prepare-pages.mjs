@@ -16,4 +16,4 @@ fs.writeFileSync(path.join(dist,"sitemap.xml"),`<?xml version="1.0" encoding="UT
 fs.writeFileSync(path.join(dist,"robots.txt"),`User-agent: *\nAllow: /\nDisallow: /login\nDisallow: /register\nDisallow: /portal\n\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /login\nDisallow: /register\nDisallow: /portal\n\nSitemap: ${origin}/sitemap.xml\n`);
 for(const retired of ["partner-login","partner-register","partner-portal"]){fs.rmSync(path.join(dist,retired),{recursive:true,force:true})}
 fs.writeFileSync(path.join(dist,".nojekyll"),"");
-console.log(`Prepared V86 Partner SEO/AEO output for ${origin}`);
+console.log(`Prepared V87 Partner SEO/AEO output for ${origin}`);

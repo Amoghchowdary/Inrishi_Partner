@@ -10,6 +10,6 @@ need(portal.includes("normalizePortalStore"),"Partner store normalizer missing."
 need(portal.includes("PARTNER_TAB_COPY"),"Partner navigation context missing.");
 need(service.includes("timeoutMs:45000"),"Partner portal production timeout guard missing.");
 need(store.includes("export function normalizePortalStore"),"Partner store normalizer export missing.");
-need(styles.includes("V86 portal production refinish")&&styles.includes("v86-section-heading"),"V86 Partner refinish styles missing.");
+need(styles.includes("V87 portal production refinish")&&styles.includes("v87-section-heading"),"V87 Partner refinish styles missing.");
 if(e.length){console.error(e.map(x=>`ERROR: ${x}`).join("\n"));process.exit(1)}
-console.log("V86 Partner portal production gate passed.");
+console.log("V87 Partner portal production gate passed.");
