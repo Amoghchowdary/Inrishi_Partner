@@ -1,21 +1,16 @@
-# INRISHI Partner V89
+# INRISHI Partner V91
 
-Production frontend for `https://partner.inrishi.in/`.
+Production Partner-site release preserving the authenticated Partner Portal while tightening public indexing boundaries and connecting relevant website-development buyer intent back to the canonical Main INRISHI service page.
 
-## V89 design direction
-The public Partner Network now shares INRISHI V89's storytelling-first identity. The homepage anchors on **“The Art of Storytelling.”**, removes extra hero labels/chips, uses the validated V89 hero visual, and preserves a composed full-screen desktop/tablet hero. Stacking begins only at the small mobile breakpoint.
+## V91 public discovery
+- Public canonical surface: `https://partner.inrishi.in/`
+- Private `/login`, `/register`, and `/portal` remain excluded from robots and sitemap discovery.
+- OAI-SearchBot may crawl the public Partner homepage but not authenticated routes.
+- Partner metadata, structured data, OG image, GTM and Clarity are production-wired.
+- Buyer website-development intent points to the canonical Main Hyderabad service page.
 
-## Preserved Partner operations
-This package keeps the V88 Partner production contracts for registration, mandatory login OTP, recovery OTP, Partner Portal access, lead creation, payment recording, lead conversion, earnings visibility, and encrypted Partner ↔ Admin chat. Backend remains Apps Script V65.
+## Visual continuity
+V91 preserves V90's no-human high-resolution service images, neon accents, hover interactions, logo system, responsive hardening, OTP authentication, lead/payment/conversion workflows, earnings, and encrypted Admin chat.
 
-## Production checks
-```bash
-npm install
-npm run verify:v89-story
-npm run verify:v89-portal
-npm run typecheck
-npm run build
-```
-
-## Deployment
-GitHub Pages workflow targets `partner.inrishi.in` and uses Partner GTM `GTM-NH8FPTZF`.
+Frontend: 91.0.0
+Backend contract: 65.0.0

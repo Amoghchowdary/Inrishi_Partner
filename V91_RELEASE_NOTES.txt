@@ -1,0 +1,10 @@
+INRISHI PARTNER V91 — SEARCH BOUNDARIES + AI DISCOVERY
+
+1. Kept Partner public homepage indexable while excluding login/register/portal.
+2. Added OAI-SearchBot public/private crawl rules.
+3. Added Partner sitemap with only the public canonical homepage and image entry.
+4. Added Clarity alongside the Partner GTM container.
+5. Added public machine-readable llms.txt with canonical Main website-development routing.
+6. Preserved V90 realistic no-human service imagery, neon UI, hover effects and device hardening.
+7. Preserved OTP/recovery, lead, payment, conversion, earnings and encrypted Admin chat contracts.
+8. Kept backend V65 and strict Main/Partner GTM separation.

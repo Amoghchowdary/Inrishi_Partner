@@ -1,12 +1,10 @@
-INRISHI PARTNER V89 DEPLOYMENT
+INRISHI PARTNER V91 DEPLOYMENT
 
-1. Copy this folder into the local clone of Inrishi_Partner.
-2. npm install
-3. npm run preflight
-4. git add .
-5. git commit -m "V89: bring Art of Storytelling to Partner Network"
-6. git push origin main
-
-GitHub Pages workflow deploys partner.inrishi.in.
+Source folder: C:\Users\MYPC\Desktop\InRishi\INRISHI_PARTNER_V91
+Permanent clone: C:\Users\MYPC\Desktop\InRishi\Partner_Delpoyment\Inrishi_Partner
+Repository: https://github.com/Amoghchowdary/Inrishi_Partner.git
+Version: 91.0.0
+Backend contract: 65.0.0
 Partner GTM: GTM-NH8FPTZF
-Backend: Apps Script V65
+Clarity: znosxuzf2f
+Commit: Deploy INRISHI Partner V91 search tags, indexing boundaries and AI discovery

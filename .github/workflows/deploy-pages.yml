@@ -1,4 +1,4 @@
-name: Deploy INRISHI Partner V89 Production
+name: Deploy INRISHI Partner V91 Production
 on:
   push:
     branches: [main]

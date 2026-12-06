@@ -1,0 +1,19 @@
+INRISHI PARTNER V91 — POST-DEPLOY SEARCH INDEXING CHECKLIST
+
+AUTOMATED IN V91
+- Partner canonical/OG/Twitter metadata
+- Organization/WebSite/WebPage structured data
+- Public Partner homepage in sitemap
+- Login/register/portal excluded from sitemap and disallowed in robots.txt
+- OAI-SearchBot may crawl only the public Partner surface
+- Partner GTM GTM-NH8FPTZF
+- Microsoft Clarity znosxuzf2f
+- Custom noindex 404
+- Canonical link from Partner content to the Main Hyderabad website-development page
+
+POST-DEPLOY
+1. Verify partner.inrishi.in in Search Console if needed.
+2. Submit https://partner.inrishi.in/sitemap.xml.
+3. Request indexing only for https://partner.inrishi.in/.
+4. Do not request indexing for /login, /register or /portal.
+5. Confirm GTM and Clarity fire only on the intended Partner property/container.
