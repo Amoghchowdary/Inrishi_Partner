@@ -1,8 +1,8 @@
-# INRISHI Partner V91
+# INRISHI Partner V92
 
 Production Partner-site release preserving the authenticated Partner Portal while tightening public indexing boundaries and connecting relevant website-development buyer intent back to the canonical Main INRISHI service page.
 
-## V91 public discovery
+## V92 public discovery
 - Public canonical surface: `https://partner.inrishi.in/`
 - Private `/login`, `/register`, and `/portal` remain excluded from robots and sitemap discovery.
 - OAI-SearchBot may crawl the public Partner homepage but not authenticated routes.
@@ -10,7 +10,7 @@ Production Partner-site release preserving the authenticated Partner Portal whil
 - Buyer website-development intent points to the canonical Main Hyderabad service page.
 
 ## Visual continuity
-V91 preserves V90's no-human high-resolution service images, neon accents, hover interactions, logo system, responsive hardening, OTP authentication, lead/payment/conversion workflows, earnings, and encrypted Admin chat.
+V92 preserves V90's no-human high-resolution service images, neon accents, hover interactions, logo system, responsive hardening, OTP authentication, lead/payment/conversion workflows, earnings, and encrypted Admin chat.
 
-Frontend: 91.0.0
+Frontend: 92.0.0
 Backend contract: 65.0.0

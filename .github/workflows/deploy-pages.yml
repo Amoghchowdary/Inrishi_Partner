@@ -1,4 +1,4 @@
-name: Deploy INRISHI Partner V91 Production
+name: Deploy INRISHI Partner V92 Production
 on:
   push:
     branches: [main]
@@ -21,6 +21,8 @@ jobs:
         with:
           node-version: 22.16.0
           package-manager-cache: false
+      - name: Verify deployed Apps Script backend contract
+        run: node scripts/verify-backend-health.mjs
       - run: npm install --include=dev --no-audit --no-fund --strict-peer-deps
       - run: npm run preflight
       - run: npm run prepare:pages -- "$SITE_DOMAIN"
@@ -28,6 +30,8 @@ jobs:
           test -f dist/404.html
           for p in login register portal; do test -f "dist/$p/index.html"; done
           grep -q "GTM-NH8FPTZF" dist/index.html
+      - name: Verify V92 prepared Pages artifact
+        run: npm run verify:v92-pages
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -42,3 +46,28 @@ jobs:
       - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+      - name: Post-deploy Partner smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="${{ steps.deployment.outputs.page_url }}"
+          URL="${URL%/}"
+          ok=0
+          for attempt in 1 2 3 4 5 6; do
+            if body=$(curl --fail --silent --show-error --location --max-time 20 "$URL/"); then
+              if [[ "$body" == *GTM-NH8FPTZF* ]]; then ok=1; break; fi
+            fi
+            sleep 5
+          done
+          test "$ok" -eq 1
+          for p in login register portal; do
+            test "$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 20 "$URL/$p/")" = 200
+          done
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 20 "$URL/v92-route-that-must-not-exist")" = 404
+
+          config=$(curl --fail --silent --show-error --location --max-time 20 "$URL/inrishi-config.js")
+          [[ "$config" == *92.0.0* ]] || { echo "Live V92 runtime missing"; exit 1; }
+          robots=$(curl --fail --silent --show-error --location --max-time 20 "$URL/robots.txt")
+          [[ "$robots" == *OAI-SearchBot* && "$robots" == *sitemap.xml* ]]
+          sitemap=$(curl --fail --silent --show-error --location --max-time 20 "$URL/sitemap.xml")
+          [[ "$sitemap" == *partner.inrishi.in* && "$sitemap" != *'/portal'* ]]

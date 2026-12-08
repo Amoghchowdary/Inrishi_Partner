@@ -1,7 +1,7 @@
 {
-  "name": "inrishi-partner-v91-production",
+  "name": "inrishi-partner-v92-production",
   "private": true,
-  "version": "91.0.0",
+  "version": "92.0.0",
   "type": "module",
   "scripts": {
     "verify:v90-story": "node scripts/verify-v90-partner-story.mjs",
@@ -9,9 +9,16 @@
     "typecheck": "tsc --noEmit",
     "build": "vite build",
     "prepare:pages": "node scripts/prepare-pages.mjs",
-    "preflight": "npm run verify:v90-story && npm run verify:v90-portal && npm run verify:v90-brand-visuals && npm run verify:v91-search-acquisition && npm run typecheck && npm run build",
+    "preflight": "npm run verify:gtm && npm run verify:v90-story && npm run verify:v90-portal && npm run verify:v90-brand-visuals && npm run verify:v91-search-acquisition && npm run verify:v92-source && npm run typecheck && npm run audit:all && npm run audit:prod && npm run build",
     "verify:v90-brand-visuals": "node scripts/verify-v90-brand-visuals.mjs",
-    "verify:v91-search-acquisition": "node scripts/verify-v91-search-acquisition.mjs"
+    "verify:v91-search-acquisition": "node scripts/verify-v91-search-acquisition.mjs",
+    "verify:gtm": "node scripts/verify-gtm.mjs",
+    "verify:v92-source": "node scripts/verify-v92-source.mjs",
+    "verify:v92-pages": "node scripts/verify-v92-pages.mjs",
+    "verify:backend-health": "node scripts/verify-backend-health.mjs",
+    "audit:all": "npm audit --audit-level=high",
+    "audit:prod": "npm audit --omit=dev --audit-level=high",
+    "verify:static": "node scripts/verify-v92-static.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "1.1.15",
