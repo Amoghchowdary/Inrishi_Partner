@@ -1,7 +1,7 @@
 {
-  "name": "inrishi-partner-v92-production",
+  "name": "inrishi-partner-v111-production",
   "private": true,
-  "version": "92.0.0",
+  "version": "111.0.0",
   "type": "module",
   "scripts": {
     "verify:v90-story": "node scripts/verify-v90-partner-story.mjs",
@@ -18,7 +18,11 @@
     "verify:backend-health": "node scripts/verify-backend-health.mjs",
     "audit:all": "npm audit --audit-level=high",
     "audit:prod": "npm audit --omit=dev --audit-level=high",
-    "verify:static": "node scripts/verify-v92-static.mjs"
+    "verify:static": "node scripts/verify-v92-static.mjs",
+    "verify:v111-source": "node scripts/verify-v111-source.mjs",
+    "prepare:cinematic": "node scripts/prepare-cinematic.mjs",
+    "verify:v111-pages": "node scripts/verify-v111-pages.mjs",
+    "capture:portfolio": "node cinematic/capture-portfolio.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "1.1.15",
