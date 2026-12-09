@@ -1,7 +1,7 @@
 {
-  "name": "inrishi-partner-v111-production",
+  "name": "inrishi-partner-v112-production",
   "private": true,
-  "version": "111.0.0",
+  "version": "112.0.0",
   "type": "module",
   "scripts": {
     "verify:v90-story": "node scripts/verify-v90-partner-story.mjs",
@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "build": "vite build",
     "prepare:pages": "node scripts/prepare-pages.mjs",
-    "preflight": "npm run verify:gtm && npm run verify:v90-story && npm run verify:v90-portal && npm run verify:v90-brand-visuals && npm run verify:v91-search-acquisition && npm run verify:v92-source && npm run typecheck && npm run audit:all && npm run audit:prod && npm run build",
+    "preflight": "npm run verify:gtm && npm run verify:v90-story && npm run verify:v90-portal && npm run verify:v90-brand-visuals && npm run verify:v91-search-acquisition && npm run verify:v92-source && npm run verify:animation-logic && npm run typecheck && npm run audit:all && npm run audit:prod && npm run build",
     "verify:v90-brand-visuals": "node scripts/verify-v90-brand-visuals.mjs",
     "verify:v91-search-acquisition": "node scripts/verify-v91-search-acquisition.mjs",
     "verify:gtm": "node scripts/verify-gtm.mjs",
@@ -19,10 +19,11 @@
     "audit:all": "npm audit --audit-level=high",
     "audit:prod": "npm audit --omit=dev --audit-level=high",
     "verify:static": "node scripts/verify-v92-static.mjs",
-    "verify:v111-source": "node scripts/verify-v111-source.mjs",
+    "verify:v112-source": "node scripts/verify-v112-source.mjs",
     "prepare:cinematic": "node scripts/prepare-cinematic.mjs",
-    "verify:v111-pages": "node scripts/verify-v111-pages.mjs",
-    "capture:portfolio": "node cinematic/capture-portfolio.mjs"
+    "verify:v112-pages": "node scripts/verify-v112-pages.mjs",
+    "capture:portfolio": "node cinematic/capture-portfolio.mjs",
+    "verify:animation-logic": "node scripts/verify-animation-logic.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "1.1.15",
