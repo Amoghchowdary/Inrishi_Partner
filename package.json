@@ -1,7 +1,7 @@
 {
-  "name": "inrishi-partner-v112-production",
+  "name": "inrishi-partner-v113-production",
   "private": true,
-  "version": "112.0.0",
+  "version": "113.0.0",
   "type": "module",
   "scripts": {
     "verify:v90-story": "node scripts/verify-v90-partner-story.mjs",
@@ -19,9 +19,9 @@
     "audit:all": "npm audit --audit-level=high",
     "audit:prod": "npm audit --omit=dev --audit-level=high",
     "verify:static": "node scripts/verify-v92-static.mjs",
-    "verify:v112-source": "node scripts/verify-v112-source.mjs",
+    "verify:v113-source": "node scripts/verify-v113-source.mjs",
     "prepare:cinematic": "node scripts/prepare-cinematic.mjs",
-    "verify:v112-pages": "node scripts/verify-v112-pages.mjs",
+    "verify:v113-pages": "node scripts/verify-v113-pages.mjs",
     "capture:portfolio": "node cinematic/capture-portfolio.mjs",
     "verify:animation-logic": "node scripts/verify-animation-logic.mjs"
   },
