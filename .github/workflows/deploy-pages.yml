@@ -1,4 +1,4 @@
-name: Deploy INRISHI Partner V113 Production
+name: Deploy INRISHI Partner V114 Production
 on:
   push:
     branches: [main]
@@ -30,22 +30,25 @@ jobs:
           test -f dist/404.html
           for p in login register portal; do test -f "dist/$p/index.html"; done
           grep -q "GTM-NH8FPTZF" dist/index.html
-      - name: Verify V113 prepared Pages artifact
+      - name: Verify V114 prepared Pages artifact
         run: npm run verify:v92-pages
-      - name: Verify V113 cinematic source
-        run: npm run verify:v113-source
-      - name: Capture public portfolio screenshots (best effort)
-        timeout-minutes: 4
-        continue-on-error: true
-        run: npm run capture:portfolio
-      - name: Prepare single-page cinematic release
-        run: npm run prepare:cinematic
-      - name: Verify final V113 Pages artifact
-        run: npm run verify:v113-pages
+      - name: Verify V114 cinematic source
+        run: npm run verify:v114-source
       - name: Install isolated browser acceptance tooling
         run: |
           npm install --prefix "$RUNNER_TEMP/inrishi-browser" --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1
           "$RUNNER_TEMP/inrishi-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Capture public portfolio screenshots (report availability)
+        timeout-minutes: 5
+        env:
+          INRISHI_PLAYWRIGHT: ${{ runner.temp }}/inrishi-browser/node_modules/playwright/index.mjs
+        run: npm run capture:portfolio
+      - name: Required portfolio image acceptance
+        run: node scripts/verify-portfolio.mjs
+      - name: Prepare single-page cinematic release
+        run: npm run prepare:cinematic
+      - name: Verify final V114 Pages artifact
+        run: npm run verify:v114-pages
       - name: Required cinematic browser acceptance (WebGL, audio and scroll)
         timeout-minutes: 18
         env:
@@ -56,7 +59,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: cinematic-browser-evidence
-          path: animation-evidence/
+          path: |
+            animation-evidence/
+            cinematic/assets/portfolio/capture-report.json
           if-no-files-found: warn
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
@@ -92,7 +97,7 @@ jobs:
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 20 "$URL/v92-route-that-must-not-exist")" = 404
 
           config=$(curl --fail --silent --show-error --location --max-time 20 "$URL/inrishi-config.js")
-          [[ "$config" == *113.0.0* ]] || { echo "Live V113 runtime missing"; exit 1; }
+          [[ "$config" == *114.0.0* ]] || { echo "Live V114 runtime missing"; exit 1; }
           robots=$(curl --fail --silent --show-error --location --max-time 20 "$URL/robots.txt")
           [[ "$robots" == *OAI-SearchBot* && "$robots" == *sitemap.xml* ]]
           sitemap=$(curl --fail --silent --show-error --location --max-time 20 "$URL/sitemap.xml")
