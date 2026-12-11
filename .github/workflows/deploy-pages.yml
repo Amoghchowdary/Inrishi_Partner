@@ -1,4 +1,4 @@
-name: Deploy INRISHI Partner V114 Production
+name: Deploy INRISHI Partner V115 Production
 on:
   push:
     branches: [main]
@@ -30,10 +30,10 @@ jobs:
           test -f dist/404.html
           for p in login register portal; do test -f "dist/$p/index.html"; done
           grep -q "GTM-NH8FPTZF" dist/index.html
-      - name: Verify V114 prepared Pages artifact
+      - name: Verify V115 prepared Pages artifact
         run: npm run verify:v92-pages
-      - name: Verify V114 cinematic source
-        run: npm run verify:v114-source
+      - name: Verify V115 cinematic source
+        run: npm run verify:v115-source
       - name: Install isolated browser acceptance tooling
         run: |
           npm install --prefix "$RUNNER_TEMP/inrishi-browser" --no-save --no-package-lock --no-audit --no-fund playwright@1.51.1
@@ -47,8 +47,8 @@ jobs:
         run: node scripts/verify-portfolio.mjs
       - name: Prepare single-page cinematic release
         run: npm run prepare:cinematic
-      - name: Verify final V114 Pages artifact
-        run: npm run verify:v114-pages
+      - name: Verify final V115 Pages artifact
+        run: npm run verify:v115-pages
       - name: Required cinematic browser acceptance (WebGL, audio and scroll)
         timeout-minutes: 18
         env:
@@ -97,9 +97,13 @@ jobs:
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 20 "$URL/v92-route-that-must-not-exist")" = 404
 
           config=$(curl --fail --silent --show-error --location --max-time 20 "$URL/inrishi-config.js")
-          [[ "$config" == *114.0.0* ]] || { echo "Live V114 runtime missing"; exit 1; }
+          [[ "$config" == *115.0.0* ]] || { echo "Live V115 runtime missing"; exit 1; }
           robots=$(curl --fail --silent --show-error --location --max-time 20 "$URL/robots.txt")
           [[ "$robots" == *OAI-SearchBot* && "$robots" == *sitemap.xml* ]]
+          for f in llms.txt seo.txt; do
+            body=$(curl --fail --silent --show-error --location --max-time 20 "$URL/$f")
+            [[ "$body" == *INRISHI* && "$body" == *https://www.inrishi.in/services/* ]]
+          done
           sitemap=$(curl --fail --silent --show-error --location --max-time 20 "$URL/sitemap.xml")
           [[ "$sitemap" == *partner.inrishi.in* && "$sitemap" != *'/portal'* ]]
           for p in terms.html privacy.html cinematic/models/vehicle-91.glb; do

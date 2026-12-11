@@ -23,5 +23,6 @@ for(const route of publicRoutes){const file=path.join(dist,route,'index.html'),p
 }
 // Preserve the existing service/image sitemap and append standalone legal pages.
 let sitemap=read('dist/sitemap.xml');const legal=['/terms.html','/privacy.html',...(role==='partner'?['/partner-terms.html']:[])];sitemap=sitemap.replace('</urlset>',legal.map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>');fs.writeFileSync(path.join(dist,'sitemap.xml'),sitemap);
-fs.writeFileSync(path.join(dist,'llms.txt'),`# INRISHI${role==='partner'?' Partner Network':''}\n\n${origin}/ — public overview, ${role==='main'?'website development in Hyderabad, CRM, employee management, AI automation, previous work and enquiries':'partner opportunities, services and registration access'}.\n${origin}/terms.html — Terms of Use.\n${origin}/privacy.html — Privacy Policy.\n`);
-console.log('V114 cinematic homepage, original private routes, and indexable service information installed.');
+fs.copyFileSync('public/llms.txt',path.join(dist,'llms.txt'));
+fs.copyFileSync('public/seo.txt',path.join(dist,'seo.txt'));
+console.log('V115 cinematic homepage, original private routes, and indexable service information installed.');
